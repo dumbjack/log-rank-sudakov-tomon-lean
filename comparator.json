@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LogRankConjecture.sudakov_tomon_root_rank_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "LogRankConjecture.Protocol.eval",
+    "LogRankConjecture.Protocol.depth",
+    "LogRankConjecture.detCommComplexity",
+    "LogRankConjecture.commMatrix"
+  ]
+}

@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: LogRankSudakovTomon
+  description: Formal proof in Lean 4 of the Sudakov-Tomon O(sqrt(rank)) deterministic
+    communication complexity bound toward the log-rank conjecture
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - cs.CC
+  - math.CO
+  msc2020:
+  - 68Q11
+  - 15A03
+  - 05C50
+sources:
+- title: Matrix discrepancy and the log-rank conjecture
+  authors:
+  - Benny Sudakov
+  - István Tomon
+  location: Mathematical Programming 212 (2025), 567–579; arXiv:2311.18524
+  type: paper
+  relationship: formalizes
+  note: Proves that every Boolean matrix of real rank r contains a monochromatic subrectangle
+    of relative size exp(-O(sqrt(r))), yielding deterministic communication complexity
+    D(f) <= C * sqrt(rank_R(M_f)) + C.
+- title: On rank vs. communication complexity
+  authors:
+  - Noam Nisan
+  - Avi Wigderson
+  location: Combinatorica 15 (1995), 557–565
+  type: paper
+  relationship: references
+  note: Reduction from large monochromatic subrectangles to deterministic communication
+    complexity via block rank splitting and protocol tree balancing.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/LogRankConjecture.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Wikipedia/LogRankConjecture.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): LogRankConjecture.sudakov_tomon_root_rank_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Wikipedia/LogRankConjecture.lean
+  relationship: adapts
+  note: Adapted LogRankConjecture.sudakov_tomon_root_rank_bound from upstream commit
+    384a0d0e79b08027ae992a3feda8fa75c794806a.
+status:
+  scope: Lean 4 formalization by Gemini Neon of LogRankConjecture.sudakov_tomon_root_rank_bound
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean and all Solution/*
+    modules; Challenge.lean intentionally retains the sorry placeholder for comparator
+    statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: LogRankConjecture
+  statements:
+  - name: sudakov_tomon_root_rank_bound
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/LogRankConjecture.lean
+      at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
